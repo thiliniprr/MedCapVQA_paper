@@ -1,5 +1,5 @@
 """
-MedCapVQA (Model G), version 2: the best configuration found in the revision experiments.
+MedCapVQA (Model F in the paper): the configuration used in the paper.
 
   Captions     medgemma_captions_structured_combined_noplane.csv: the fine-tuned MedGemma caption
                (ROCOv2 QLoRA captioner) + structured modality / organ system / normal-abnormal fields
@@ -8,8 +8,9 @@ MedCapVQA (Model G), version 2: the best configuration found in the revision exp
   BioBERT      top 2 of the 12 layers fine-tuned, embeddings and layers 0-9 frozen, for the whole
                run (no later unfreezing). Layer sweep, 4 data configurations x 14 settings x 3 seeds:
                best or within one SE of the best by validation accuracy
-  Training     at most 10 epochs, early stopping after 3 epochs without a better validation accuracy;
-               the weights of the epoch with the best validation accuracy are tested (as models A-F)
+  Training     set by the runner (../../runner): 30 epochs, the weights of the epoch with the best
+               validation accuracy are tested (as models A-E and G); for binary questions the paper
+               keeps BioBERT frozen (--bert-trainable-layers 0)
   Unchanged    model architecture, learning rates (BioBERT 2e-5, rest 5e-5), AdamW, warm-up + cosine
                schedule, batch size 16, label smoothing 0.1 (multiclass)
 
@@ -21,7 +22,7 @@ import json
 import os
 
 TASK = os.environ.get('MEDCAP_TASK', 'multiclass_noabn')
-DATASET = os.environ.get('MEDCAP_DATASET', '/scratch/svc_td_t_nlp/MNTP/dataset')
+DATASET = os.environ.get('MEDCAP_DATASET', os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'dataset'))
 SPLITS_DIR = DATASET + '/splits_official'
 TASKS = {
     'binary': ('binary', 'train_binary_official.csv', 'val_binary_official.csv', 'test_binary_official.csv', None),

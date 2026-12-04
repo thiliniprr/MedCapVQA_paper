@@ -1,0 +1,18 @@
+# Python >= 3.10, CUDA GPU. Install PyTorch for your CUDA version first (https://pytorch.org), then:
+#   pip install -r requirements.txt
+torch>=2.1
+torchvision>=0.16
+transformers>=4.50        # Gemma 3 / MedGemma and Qwen2-VL
+accelerate>=0.30          # device_map="auto"
+bitsandbytes>=0.43        # 4-bit NF4 quantization of MedGemma and Qwen2-VL
+peft>=0.13                # LoRA adapter of the MedGemma captioner
+safetensors>=0.4
+huggingface_hub>=0.24
+datasets>=2.19            # ROCOv2 (captioner training only)
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+pillow>=10.0
+nltk>=3.8                 # caption metrics during captioner training
+rouge-score>=0.1.2        # caption metrics during captioner training
+bert-score>=0.3.13        # caption metrics during captioner training (optional)

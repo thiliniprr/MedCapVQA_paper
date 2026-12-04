@@ -10,7 +10,7 @@ smoothing 0.1 for multiclass). This file holds the model's own architecture and 
 import os
 
 MODEL_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET = os.environ.get('MEDCAP_DATASET', '/scratch/svc_td_t_nlp/MNTP/dataset')   # shared features live here
+DATASET = os.environ.get('MEDCAP_DATASET', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dataset'))   # shared features live here
 
 data_config = {
     # set by the runner for each data configuration
@@ -18,7 +18,7 @@ data_config = {
     'val_metadata_path': None,
     'test_metadata_path': None,
     'output_classes_file': None,                   # multiclass only
-    'image_dir': os.environ.get('MEDCAP_DATASET', '/scratch/svc_td_t_nlp/MNTP/dataset') + '/Images',
+    'image_dir': os.environ.get('MEDCAP_DATASET', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dataset')) + '/Images',
 }
 
 model_config = {

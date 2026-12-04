@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+dataset/
+results/
+best_models/
+*.pt
+*.vec
+ModelF_MedCapVQA/Medgemma_ROCOV2/rocov2_processed_medgemma/
+ModelF_MedCapVQA/Medgemma_ROCOV2/outputs_medgemma_finetuned/

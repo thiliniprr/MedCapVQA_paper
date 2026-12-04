@@ -9,7 +9,7 @@ holds the model's own architecture and inputs.
 import os
 
 MODEL_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET = os.environ.get('MEDCAP_DATASET', '/scratch/svc_td_t_nlp/MNTP/dataset')   # shared features live here
+DATASET = os.environ.get('MEDCAP_DATASET', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dataset'))   # shared features live here
 
 data_config = {
     # set by the runner for each data configuration
