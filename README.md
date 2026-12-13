@@ -6,6 +6,8 @@ MedCapVQA works in two stages:
 1. A MedGemma-4B-IT captioner, fine-tuned with QLoRA on ROCOv2, writes a caption for each image.
 2. A BioBERT reasoner answers the question from the caption and the question alone.
 
+Try the MedCapVQA Model here https://itc-nlp-medvx.rd.tuni.fi/medcap/
+
 ## Models
 
 Letters are as in the paper.
